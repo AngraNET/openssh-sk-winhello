@@ -113,11 +113,13 @@ static int check_enroll_options(struct sk_option **options, uint8_t *user_id, si
 		}
 		else if (strcmp(options[i]->name, "user") == 0)
 		{
-			if (strlcpy(user_id, options[i]->value, user_id_len) >= user_id_len)
+			if (strlen(options[i]->value) >= user_id_len)
 			{
 				skdebug(__func__, "user too long");
 				return -1;
 			}
+			strncpy((char *)user_id, options[i]->value, user_id_len - 1);
+			user_id[user_id_len - 1] = '\0';
 			skdebug(__func__, "requested user %s", (char *)user_id);
 		}
 		else
@@ -315,6 +317,8 @@ int sk_enroll(uint32_t alg, const uint8_t *challenge, size_t challenge_len, cons
 		skdebug(__func__, "calloc response failed");
 		goto out;
 	}
+
+	response->flags = pWebAuthNCredentialAttestation->pbAuthenticatorData[32];
 
 	if ((response->key_handle = calloc(1, pWebAuthNCredentialAttestation->cbCredentialId)) == NULL)
 	{
