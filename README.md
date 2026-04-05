@@ -108,7 +108,6 @@ In the **MSYS2 MSYS** terminal:
 ```bash
 git clone https://github.com/AngraNET/openssh-sk-winhello.git
 cd openssh-sk-winhello
-git checkout openssh-10.2-winhello
 
 autoreconf --install
 ./configure
